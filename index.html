@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscripción - IA sin Enredos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0B1F3B;
+        }
+        .swiss-border {
+            border-top: 4px solid #2563EB;
+        }
+        .input-focus:focus {
+            outline: none;
+            border-color: #2563EB;
+            ring: 1px;
+            ring-color: #2563EB;
+        }
+        /* Loading spinner animation */
+        .spinner {
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top: 3px solid #fff;
+            width: 18px;
+            height: 18px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 md:p-8">
+
+    <div id="form-container" class="bg-white w-full max-w-2xl shadow-2xl overflow-hidden transition-all duration-500">
+        <!-- Header Section -->
+        <div class="swiss-border p-8 md:p-12 bg-white border-b border-gray-100">
+            <div class="flex flex-col gap-2 mb-6">
+                <span class="text-[10px] font-black uppercase tracking-widest text-blue-600">Webinar Estratégico</span>
+                <h1 class="text-3xl md:text-4xl font-black uppercase leading-none tracking-tighter text-[#0B1F3B]">
+                    IA SIN<br>ENREDOS.
+                </h1>
+            </div>
+            <p class="text-gray-600 leading-relaxed max-w-md">
+                ¡Qué alegría que te sumés a este proyecto! Por favor, completá los siguientes datos para formalizar tu inscripción.
+            </p>
+        </div>
+
+        <!-- Enrollment Form -->
+        <form id="enrollment-form" class="p-8 md:p-12 space-y-10">
+            <!-- Section 1: Personal Data -->
+            <section class="space-y-6">
+                <h2 class="text-xs font-black uppercase tracking-widest text-gray-400 border-b pb-2">01. Datos Personales</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="flex flex-col gap-2">
+                        <label class="text-sm font-bold uppercase tracking-tight">Nombre Completo</label>
+                        <input type="text" name="name" required placeholder="Tu nombre" class="border-b-2 border-gray-200 py-2 input-focus transition-colors">
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label class="text-sm font-bold uppercase tracking-tight">Correo Electrónico</label>
+                        <input type="email" name="email" required placeholder="email@ejemplo.com" class="border-b-2 border-gray-200 py-2 input-focus transition-colors">
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label class="text-sm font-bold uppercase tracking-tight">Número de Teléfono</label>
+                        <input type="tel" name="phone" required placeholder="8888-8888" class="border-b-2 border-gray-200 py-2 input-focus transition-colors">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Professional Profile -->
+            <section class="space-y-6">
+                <h2 class="text-xs font-black uppercase tracking-widest text-gray-400 border-b pb-2">02. Perfil Profesional</h2>
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-bold uppercase tracking-tight">Industria</label>
+                    <select name="industry" required class="border-b-2 border-gray-200 py-2 bg-transparent input-focus cursor-pointer">
+                        <option value="" disabled selected>Selecciona una opción</option>
+                        <option value="Tecnología">Tecnología / Software</option>
+                        <option value="Educación">Educación</option>
+                        <option value="Marketing">Marketing y Publicidad</option>
+                        <option value="Finanzas">Finanzas / Contabilidad</option>
+                        <option value="Legal">Legal / Abogacía</option>
+                        <option value="Diseño">Diseño / Creatividad</option>
+                        <option value="Freelance">Independiente / Freelance</option>
+                        <option value="Otra">Otra</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4">
+                    <div class="space-y-3">
+                        <label class="text-sm font-bold uppercase tracking-tight block">¿Experiencia con IA?</label>
+                        <div class="flex items-center gap-4">
+                            <label class="flex items-center gap-2 cursor-pointer text-sm"><input type="radio" name="experience" value="Sí" required> Sí</label>
+                            <label class="flex items-center gap-2 cursor-pointer text-sm"><input type="radio" name="experience" value="No"> No</label>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <label class="text-sm font-bold uppercase tracking-tight block">¿Uso de IA?</label>
+                        <select name="usage_area" required class="w-full border-b-2 border-gray-200 py-1 bg-transparent input-focus text-sm">
+                            <option value="Trabajo">Solo Trabajo</option>
+                            <option value="Personal">Solo Personal</option>
+                            <option value="Ambos">Ambos</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Referrals -->
+            <section class="space-y-6">
+                <h2 class="text-xs font-black uppercase tracking-widest text-gray-400 border-b pb-2">03. Referencias</h2>
+                <div class="space-y-4">
+                    <label class="text-sm font-bold uppercase tracking-tight block">¿Te refirió alguien?</label>
+                    <div class="flex items-center gap-4">
+                        <label class="flex items-center gap-2 cursor-pointer text-sm">
+                            <input type="radio" name="is_referred" value="si" onclick="document.getElementById('ref-box').classList.remove('hidden')"> Sí
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer text-sm">
+                            <input type="radio" name="is_referred" value="no" onclick="document.getElementById('ref-box').classList.add('hidden')" checked> No
+                        </label>
+                    </div>
+                    <div id="ref-box" class="hidden pt-2">
+                        <input type="text" name="referral_name" id="referral_input" placeholder="¿Quién te refirió?" class="w-full border-b-2 border-gray-200 py-2 input-focus transition-colors">
+                    </div>
+                </div>
+            </section>
+
+            <div class="pt-8">
+                <button type="submit" id="submit-btn" class="w-full bg-[#0B1F3B] hover:bg-blue-700 text-white font-black py-4 uppercase tracking-widest transition-all">
+                    Completar Inscripción →
+                </button>
+            </div>
+        </form>
+
+        <!-- Success Message -->
+        <div id="success-message" class="hidden p-12 text-center flex flex-col items-center justify-center min-h-[400px]">
+            <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-6">
+                <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+            </div>
+            <h2 class="text-3xl font-black uppercase text-[#0B1F3B] mb-4">¡DATOS RECIBIDOS!</h2>
+            <p class="text-gray-600 max-w-sm">Me estaré comunicando con vos muy pronto vía correo o WhatsApp para los detalles de pago. ¡Nos vemos!</p>
+        </div>
+    </div>
+
+    <script>
+        // Connected to your specific Google Apps Script database
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbxaStb3dRlGDxAuRzEtXkL8BnfG-m4qwB8lKz59HCx8U9a_1C_m9yxAIXMibHE0q8P3/exec';
+        const form = document.getElementById('enrollment-form');
+        const btn = document.getElementById('submit-btn');
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            
+            // Disable button and show loading state
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span> ENVIANDO...';
+
+            fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+                .then(response => {
+                    // Success: Hide form and show success message
+                    document.getElementById('enrollment-form').classList.add('hidden');
+                    document.getElementById('success-message').classList.remove('hidden');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                })
+                .catch(error => {
+                    // Error: Re-enable button to allow retry
+                    btn.disabled = false;
+                    btn.innerHTML = 'ERROR - REINTENTAR →';
+                    console.error('Error!', error.message);
+                });
+        });
+    </script>
+</body>
+</html>
